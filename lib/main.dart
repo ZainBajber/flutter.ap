@@ -15,7 +15,7 @@ class MyApp extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Text(
-                'سبحان الله',
+                'أستغفرا الله',
                 style: TextStyle(fontSize: 18),
               ),
               ElevatedButton(
