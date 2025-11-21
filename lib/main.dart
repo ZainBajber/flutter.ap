@@ -1,123 +1,181 @@
-
 import 'package:flutter/material.dart';
 
 void main() {
-  runApp(ProfileApp());
+  runApp(MaterialApp(
+    debugShowCheckedModeBanner: false,
+    home: TextFieldPage(),
+  ));
 }
 
-class ProfileApp extends StatelessWidget {
+class TextFieldPage extends StatefulWidget {
+  const TextFieldPage({super.key});
+
+  @override
+  State<TextFieldPage> createState() => _TextFieldPageState();
+}
+
+class _TextFieldPageState extends State<TextFieldPage> {
+  TextEditingController _controller1 = TextEditingController();
+  TextEditingController _controller2 = TextEditingController();
+
+  void _login() {
+    setState(() {
+      _controller2.text = _controller1.text;
+    });
+  }
+
+  void _navigator() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => TowPage(
+          name: _controller1.text,
+        ),
+      ),
+    );
+  }
+
+  void _navigator1() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => TowPage1(
+          name: _controller1.text,
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        appBar: AppBar(
-            title: Text('صفحة البرق نت'),
-            centerTitle: true,
-            backgroundColor: Colors.blueGrey[700]),
-        body: Column(
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('Home Page'),
+        backgroundColor: Colors.blueGrey,
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
           children: [
-            Container(
-              width: double.infinity,
-              color: Colors.blueGrey[700],
-              height: 150,
-              child: Column(
-                children: [
-                  CircleAvatar(
-                    radius: 50,
-                    backgroundColor: Colors.brown,
-                  ),
-                  Text(
-                    "زين حسين باجبير",
-                    style: TextStyle(color: Colors.white, fontSize: 18),
-                  ),
+            SizedBox(height: 20),
 
-
-                ],
+            // TextField 1
+            TextField(
+              controller: _controller1,
+              decoration: InputDecoration(
+                labelText: 'الحقل الأول',
+                hintText: 'زين',
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(30),
+                ),
               ),
             ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                SizedBox(height: 20),
-                Text('البريد الإلكتروني',
-                    style: TextStyle(
-                      color: Colors.grey,
-                      fontSize: 16,
-                    )),
-              ],
-            ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                SizedBox(height: 10),
-                Text('رقم الهاتف: 776474928',
-                    style: TextStyle(
-                      color: Colors.blueGrey,
-                      fontSize: 16,
-                    )),
-              ],
-            ),
-            Container(
-              width: double.infinity,
-              height: 100,
-              color: Colors.grey,
-              child: Column(children: [
-                Text(
-                  'شبكة البرق نت',
-                  style: TextStyle(color: Colors.white, fontSize: 20),
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Column(
-                      children: [
-                        Text(
-                            'هنا نرحب بكم يامرحبا بكم'),
-                Container(
-                  width: 350,
-                  height: 2,
-                  color: Colors.white,
-                )
 
-                      ],
-                    )
-                  ],
-                ),
-              ]),
-            ),
-            Container(
-              width: double.infinity,
-              height: 239,
-              color: Colors.grey,
-              child: Column(children: [
-                Text(
-                  'أماكن البيع',
-                  style: TextStyle(color: Colors.white, fontSize: 20),
-                ),
-                Row(
-                  // crossAxisAlignment: CrossAxisAlignment.,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Column(
-                      children: [
-                        Text('قريبا ...'),
-                        Text('قريبا ...'),
-                        Text('قريبا ...'),
+            SizedBox(height: 20),
 
-                        Container(
-                          width: 350,
-                          height: 2,
-                          color: Colors.white,
-                        )
-                      ],
-                    )
-                  ],
+            // TextField 2 (read only)
+            TextField(
+              controller: _controller2,
+              readOnly: true,
+              decoration: InputDecoration(
+                labelText: 'الحقل الثاني',
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(30),
                 ),
-              ]),
-            )
+              ),
+            ),
+
+            SizedBox(height: 20),
+
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.blueGrey,
+              ),
+              onPressed: _login,
+              child: Text('نسخ النص'),
+            ),
+
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.blueGrey,
+              ),
+              onPressed: _navigator,
+              child: Text('صفحة عرض الأسم'),
+            ),
+
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.blueGrey,
+              ),
+              onPressed: _navigator1,
+              child: Text('الصفحة الثانية'),
+            ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class TowPage extends StatelessWidget {
+  final String name;
+  const TowPage({super.key, required this.name});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('Tow Page'),
+        backgroundColor: Colors.blueGrey,
+      ),
+      body: Center(
+        child: Text(
+          name,
+          style: TextStyle(fontSize: 25),
+        ),
+      ),
+    );
+  }
+}
+
+class TowPage1 extends StatefulWidget {
+  final String name;
+  const TowPage1({super.key, required this.name});
+
+  @override
+  State<TowPage1> createState() => _TowPage1State();
+}
+
+class _TowPage1State extends State<TowPage1> {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('Tow Page1'),
+        backgroundColor: Colors.blueGrey,
+      ),
+      body: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Center(
+            child: Text(
+              widget.name,
+              style: TextStyle(fontSize: 25),
+            ),
+          ),
+          SizedBox(height: 20),
+          Text('data'),
+          SizedBox(height: 20),
+          ElevatedButton(
+            onPressed: () {
+              Navigator.pop(context);
+            },
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.blueGrey,
+            ),
+            child: Text('Back'),
+          ),
+        ],
       ),
     );
   }
