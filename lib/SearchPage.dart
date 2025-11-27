@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 class SearchPage extends StatelessWidget {
   final items = [
-    "العنصر الأول",
+    "العنصر الاول",
     "العنصر الثاني",
     "العنصر الثالث",
     "العنصر الرابع",
